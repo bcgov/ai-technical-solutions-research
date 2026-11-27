@@ -14,11 +14,9 @@
   </blockquote>
   <blockquote>
     <p>Written from two setups: <a
-        href="https://github.com/KaruzaD/ai-adoption-document-intelligence/tree/944d51f9d8e692eb3016a35ab7b6a4fefb5870b0">ai-adoption-document-intelligence</a>
-      (an app
-      that runs locally and on OpenShift) and <a
-        href="https://github.com/KaruzaD/digital-marketplace-next/tree/7078cba0dfe52e0211fe8fedf654b9dfa7d41f8b">digital-marketplace-next</a>
-      (an app that runs on
+        href="https://github.com/bcgov/ai-adoption-document-intelligence/tree/develop">ai-adoption-document-intelligence</a>
+      (running locally) and <a href="https://github.com/bcgov/digital-marketplace-next/">digital-marketplace-next</a>
+      (running on
       Azure Container Apps). Items marked <strong>untested</strong> have not been run in either repository.</p>
   </blockquote>
   <p><a href="https://learn.microsoft.com/en-us/azure/sre-agent/overview">Azure SRE Agent</a> investigates
@@ -107,7 +105,7 @@
         <tr>
           <td>Example</td>
           <td><a
-              href="https://github.com/KaruzaD/ai-adoption-document-intelligence/tree/944d51f9d8e692eb3016a35ab7b6a4fefb5870b0">ai-adoption-document-intelligence</a>
+              href="https://github.com/bcgov/ai-adoption-document-intelligence/tree/develop">ai-adoption-document-intelligence</a>
             (local, OpenShift)</td>
           <td><a
               href="https://github.com/KaruzaD/digital-marketplace-next/tree/7078cba0dfe52e0211fe8fedf654b9dfa7d41f8b">digital-marketplace-next</a>
@@ -394,7 +392,7 @@ DCR_RES_ID=$(az monitor data-collection rule show -g &quot;$RG&quot; -n myapp-dc
     <code>auth_url: http://127.0.0.1:8899/token</code> (and placeholder <code>client_id</code> and
     <code>client_secret</code> values),
     and run the container with host networking. The <a
-      href="https://github.com/KaruzaD/ai-adoption-document-intelligence/blob/944d51f9d8e692eb3016a35ab7b6a4fefb5870b0/deployments/local/fluent-bit/fluent-bit.yaml">working
+      href="https://github.com/bcgov/ai-adoption-document-intelligence/blob/develop/deployments/fluent-bit/fluent-bit.yaml">working
       configuration</a>
     shows the whole pipeline. Keep tail positions (<code>db</code>) on a persistent volume so a
     restart does not re-send history.
@@ -411,8 +409,8 @@ DCR_RES_ID=$(az monitor data-collection rule show -g &quot;$RG&quot; -n myapp-dc
       <code>StatusCode</code> on each kept record. In
       Fluent Bit this is a short Lua function that matches on text and returns <code>-1</code> to drop a record;
       <a
-        href="https://github.com/KaruzaD/ai-adoption-document-intelligence/blob/944d51f9d8e692eb3016a35ab7b6a4fefb5870b0/deployments/local/fluent-bit/filters.lua"><code>filters.lua</code></a>
-      in <code>ai-adoption-document-intelligence</code>
+        href="https://github.com/bcgov/ai-adoption-document-intelligence/blob/develop/deployments/fluent-bit/filters.lua"><code>filters.lua</code></a>
+      in <code>bcgov/ai-adoption-document-intelligence</code>
       is a working example.
     </li>
   </ul>
@@ -751,12 +749,12 @@ az rest --method patch --url &quot;$url&quot; --body &quot;$body&quot;
         href="https://github.com/KaruzaD/digital-marketplace-next/blob/7078cba0dfe52e0211fe8fedf654b9dfa7d41f8b/docs/decisions/0069-a-development-and-test-environment-runs-on-azure-container-apps.md">decision
         record 0069</a>
     </li>
-    <li>In ai-adoption-document-intelligence:
+    <li>In bcgov/ai-adoption-document-intelligence (develop):
       <a
-        href="https://github.com/KaruzaD/ai-adoption-document-intelligence/blob/944d51f9d8e692eb3016a35ab7b6a4fefb5870b0/docs-md/monitoring/AZURE_LOG_ANALYTICS_MIRROR.md"><code>AZURE_LOG_ANALYTICS_MIRROR.md</code></a>
+        href="https://github.com/bcgov/ai-adoption-document-intelligence/blob/develop/docs-md/monitoring/AZURE_LOG_ANALYTICS_MIRROR.md"><code>AZURE_LOG_ANALYTICS_MIRROR.md</code></a>
       (a working Fluent Bit configuration with fuller filter rules) and
       <a
-        href="https://github.com/KaruzaD/ai-adoption-document-intelligence/blob/944d51f9d8e692eb3016a35ab7b6a4fefb5870b0/docs-md/monitoring/ALERTING.md"><code>ALERTING.md</code></a>
+        href="https://github.com/bcgov/ai-adoption-document-intelligence/blob/develop/docs-md/monitoring/ALERTING.md"><code>ALERTING.md</code></a>
     </li>
   </ul>
 </main>
